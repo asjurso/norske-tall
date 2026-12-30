@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0" xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="TaskPaneApp">
+  <Id>5b0c5a1e-3c0f-4c53-9d0e-7a1f2f0b6c41</Id>
+  <Version>0.1.0.0</Version>
+  <ProviderName>Andreas Sjursø</ProviderName>
+  <DefaultLocale>nb-NO</DefaultLocale>
+  <DisplayName DefaultValue="Norske tall"/>
+  <Description DefaultValue="Formler for firmaopplysninger, valutakurs, KPI, forsinkelsesrente og norske arbeidsdager."/>
+  <IconUrl DefaultValue="https://asjurso.github.io/norske-tall/ikoner/ikon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://asjurso.github.io/norske-tall/ikoner/ikon-64.png"/>
+  <SupportUrl DefaultValue="https://asjurso.github.io/norske-tall/panel.html"/>
+  <AppDomains>
+    <AppDomain>https://asjurso.github.io</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Workbook"/>
+  </Hosts>
+  <Requirements>
+    <Sets DefaultMinVersion="1.1">
+      <Set Name="SharedRuntime" MinVersion="1.1"/>
+    </Sets>
+  </Requirements>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://asjurso.github.io/norske-tall/panel.html"/>
+  </DefaultSettings>
+  <Permissions>ReadDocument</Permissions>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Workbook">
+        <Runtimes>
+          <Runtime resid="Panel.Url" lifetime="long"/>
+        </Runtimes>
+        <AllFormFactors>
+          <ExtensionPoint xsi:type="CustomFunctions">
+            <Script>
+              <SourceLocation resid="Formler.Script"/>
+            </Script>
+            <Page>
+              <SourceLocation resid="Panel.Url"/>
+            </Page>
+            <Metadata>
+              <SourceLocation resid="Formler.Liste"/>
+            </Metadata>
+            <Namespace resid="Formler.Navn"/>
+          </ExtensionPoint>
+        </AllFormFactors>
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="Start.Tittel"/>
+            <Description resid="Start.Tekst"/>
+            <LearnMoreUrl resid="Panel.Url"/>
+          </GetStarted>
+          <FunctionFile resid="Panel.Url"/>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="NorskeTall.Gruppe">
+                <Label resid="Gruppe.Navn"/>
+                <Icon>
+                  <bt:Image size="16" resid="Ikon.16"/>
+                  <bt:Image size="32" resid="Ikon.32"/>
+                  <bt:Image size="80" resid="Ikon.80"/>
+                </Icon>
+                <Control xsi:type="Button" id="NorskeTall.Knapp">
+                  <Label resid="Knapp.Navn"/>
+                  <Supertip>
+                    <Title resid="Knapp.Navn"/>
+                    <Description resid="Knapp.Tekst"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Ikon.16"/>
+                    <bt:Image size="32" resid="Ikon.32"/>
+                    <bt:Image size="80" resid="Ikon.80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>NorskeTallPanel</TaskpaneId>
+                    <SourceLocation resid="Panel.Url"/>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Ikon.16" DefaultValue="https://asjurso.github.io/norske-tall/ikoner/ikon-16.png"/>
+        <bt:Image id="Ikon.32" DefaultValue="https://asjurso.github.io/norske-tall/ikoner/ikon-32.png"/>
+        <bt:Image id="Ikon.80" DefaultValue="https://asjurso.github.io/norske-tall/ikoner/ikon-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Formler.Script" DefaultValue="https://asjurso.github.io/norske-tall/functions.js"/>
+        <bt:Url id="Formler.Liste" DefaultValue="https://asjurso.github.io/norske-tall/functions.json"/>
+        <bt:Url id="Panel.Url" DefaultValue="https://asjurso.github.io/norske-tall/panel.html"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="Formler.Navn" DefaultValue="NORGE"/>
+        <bt:String id="Start.Tittel" DefaultValue="Norske tall er klart til bruk"/>
+        <bt:String id="Gruppe.Navn" DefaultValue="Norske tall"/>
+        <bt:String id="Knapp.Navn" DefaultValue="Norske tall"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="Start.Tekst" DefaultValue="Skriv =NORGE. i en celle for å se formlene."/>
+        <bt:String id="Knapp.Tekst" DefaultValue="Viser formlene med eksempler."/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>

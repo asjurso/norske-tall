@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Norske tall</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<script src="norge.js"></script>
+<script src="functions.js"></script>
+<style>
+body{margin:0;padding:16px;font:15px/1.5 "Segoe UI",system-ui,sans-serif;color:#101211;background:#fff}
+h1{font-size:20px;margin:0 0 4px}
+dt{margin-top:16px;font-weight:600}
+dd{margin:2px 0 0}
+code{display:inline-block;margin-top:4px;padding:4px 8px;background:#d9f9e5;font:13px/1.5 Consolas,monospace;overflow-wrap:anywhere}
+p{margin:16px 0 0}
+</style>
+</head>
+<body>
+<h1>Norske tall</h1>
+Skriv formlene rett i en celle.
+<dl>
+<dt>Firma</dt><dd>Navn, adresse, mva, status og mer fra Enhetsregisteret.<br><code>=NORGE.FIRMA(A2;"status")</code></dd>
+<dt>Valutakurs</dt><dd>Kroner for én enhet, fra Norges Bank.<br><code>=NORGE.KURS("EUR";DATO(2025;12;31))</code></dd>
+<dt>KPI-justering</dt><dd>Justerer et beløp etter konsumprisindeksen fra SSB.<br><code>=NORGE.KPI(25000;"2024-11";"2026-11")</code></dd>
+<dt>Forsinkelsesrente</dt><dd>Bruker satsen som gjaldt i hvert halvår.<br><code>=NORGE.FORSINKELSESRENTE(A2;B2;IDAG())</code></dd>
+<dt>Arbeidsdager</dt><dd>Uten helger og norske helligdager. Begge datoene er med.<br><code>=NORGE.ARBEIDSDAGER(A2;B2)</code></dd>
+</dl>
+<p>Organisasjonsnummer slås opp hos Brønnøysundregistrene, og valuta og dato hos Norges Bank. Beløpene dine sendes ikke noe sted.</p>
+<script>Office.onReady(function () {});</script>
+</body>
+</html>

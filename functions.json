@@ -1,0 +1,115 @@
+{
+    "allowCustomDataForDataTypeAny": true,
+    "functions": [
+        {
+            "description": "Henter opplysninger om et firma fra Enhetsregisteret.",
+            "id": "FIRMA",
+            "name": "FIRMA",
+            "parameters": [
+                {
+                    "description": "Organisasjonsnummer med ni siffer.",
+                    "name": "orgnr",
+                    "type": "any"
+                },
+                {
+                    "description": "navn (standard), adresse, postnr, poststed, kommune, form, næringskode, næring, ansatte, mva, stiftet eller status.",
+                    "name": "felt",
+                    "optional": true,
+                    "type": "string"
+                }
+            ],
+            "result": {}
+        },
+        {
+            "description": "Henter offisiell valutakurs fra Norges Bank, i kroner for én enhet av valutaen.",
+            "id": "KURS",
+            "name": "KURS",
+            "parameters": [
+                {
+                    "description": "Tre bokstaver, for eksempel EUR.",
+                    "name": "valuta",
+                    "type": "string"
+                },
+                {
+                    "description": "Datoen kursen gjelder. Er banken stengt, brukes siste kurs før datoen.",
+                    "name": "dato",
+                    "type": "any"
+                }
+            ],
+            "result": {
+                "type": "number"
+            }
+        },
+        {
+            "description": "Justerer et beløp etter konsumprisindeksen fra SSB.",
+            "id": "KPI",
+            "name": "KPI",
+            "parameters": [
+                {
+                    "description": "Beløpet som skal justeres.",
+                    "name": "beløp",
+                    "type": "number"
+                },
+                {
+                    "description": "Måneden beløpet gjelder fra, for eksempel 2024-11.",
+                    "name": "fra",
+                    "type": "any"
+                },
+                {
+                    "description": "Måneden det skal justeres til. Utelates den, brukes siste måned SSB har publisert.",
+                    "name": "til",
+                    "optional": true,
+                    "type": "any"
+                }
+            ],
+            "result": {
+                "type": "number"
+            }
+        },
+        {
+            "description": "Regner ut forsinkelsesrente med satsen som gjaldt i hvert halvår.",
+            "id": "FORSINKELSESRENTE",
+            "name": "FORSINKELSESRENTE",
+            "parameters": [
+                {
+                    "description": "Beløpet som ikke ble betalt i tide.",
+                    "name": "beløp",
+                    "type": "number"
+                },
+                {
+                    "description": "Forfallsdato.",
+                    "name": "forfall",
+                    "type": "any"
+                },
+                {
+                    "description": "Dato for betaling. Bruk IDAG() for renten så langt.",
+                    "name": "betalt",
+                    "type": "any"
+                }
+            ],
+            "result": {
+                "type": "number"
+            }
+        },
+        {
+            "description": "Teller arbeidsdager mellom to datoer, uten helger og norske helligdager. Begge datoene er med.",
+            "id": "ARBEIDSDAGER",
+            "name": "ARBEIDSDAGER",
+            "parameters": [
+                {
+                    "description": "Første dato.",
+                    "name": "fra",
+                    "type": "any"
+                },
+                {
+                    "description": "Siste dato.",
+                    "name": "til",
+                    "type": "any"
+                }
+            ],
+            "result": {
+                "type": "number"
+            }
+        }
+    ]
+}
