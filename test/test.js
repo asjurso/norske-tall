@@ -129,6 +129,7 @@ test("forsinkelsesrente: likt publisert eksempel på 250 000 kr", async () => {
 });
 
 // Svarene er lest av i kalkulatoren til Finanstilsynet 30.12.2026. Den deler på 366 dager i skuddår.
+// Den runder av hvert halvår til hele øre før den summerer, så svarene kan avvike med ett øre.
 test("forsinkelsesrente: likt kalkulatoren til Finanstilsynet", async () => {
   for (const [beløp, forfall, betalt, svar] of [
     [250000, "2025-06-30", "2026-01-01", 15520.55], [100000, "2024-01-31", "2024-12-31", 11441.25],
@@ -136,7 +137,7 @@ test("forsinkelsesrente: likt kalkulatoren til Finanstilsynet", async () => {
     [100000, "2023-10-15", "2025-03-10", 17341.78], [1000, "2026-06-30", "2026-12-30", 61.42],
     [100000, "2025-12-31", "2026-01-01", 32.88], [100000, "2020-02-10", "2020-03-10", 752.73],
     [100000, "2024-02-28", "2024-03-01", 68.31],
-  ]) nær(N.forsinkelsesrente(beløp, forfall, betalt), svar);
+  ]) nær(N.forsinkelsesrente(beløp, forfall, betalt), svar, 0.0101);
 });
 
 test("arbeidsdager: snudde datoer og én dag", async () => {
