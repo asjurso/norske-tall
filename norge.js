@@ -163,7 +163,19 @@
   ];
   const SATS_TIL = "2027-06-30";
 
-  // Renten løper fra dagen etter forfall til og med betalingsdagen, med satsen som gjelder hver dag, delt på 365.
+  // Finanstilsynets kalkulator deler på 365 dager i vanlige år og 366 i skuddår. Vi gjør det samme.
+  const dagerIÅr = (år) => (new Date(Date.UTC(år, 1, 29)).getUTCMonth() === 1 ? 366 : 365);
+  function årsandel(fra, til) {
+    let sum = 0;
+    for (let år = fra.getUTCFullYear(); år <= til.getUTCFullYear(); år++) {
+      const a = Math.max(+fra, Date.UTC(år, 0, 1));
+      const z = Math.min(+til, Date.UTC(år, 11, 31));
+      sum += (Math.round((z - a) / DØGN) + 1) / dagerIÅr(år);
+    }
+    return sum;
+  }
+
+  // Renten løper fra dagen etter forfall til og med betalingsdagen, med satsen som gjelder hver dag.
   function rentedeler(beløp, forfall, betalt) {
     const b = tall(beløp, "Beløpet");
     const start = pluss(dato(forfall, "Forfall"), 1);
@@ -179,7 +191,7 @@
       const til = slutt < z ? slutt : z;
       if (fra <= til) {
         const dager = Math.round((til - fra) / DØGN) + 1;
-        deler.push({ fra: iso(fra), til: iso(til), dager, sats, rente: (b * sats * dager) / 100 / 365 });
+        deler.push({ fra: iso(fra), til: iso(til), dager, sats, rente: (b * sats * årsandel(fra, til)) / 100 });
       }
     });
     return deler;
